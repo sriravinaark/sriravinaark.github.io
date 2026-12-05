@@ -102,3 +102,27 @@ h1 em{color:var(--gold);text-decoration:underline wavy var(--sun);text-decoratio
 [data-theme=dark] .contact,[data-theme=dark] .cover{background:#4a3fd6}
 [data-theme=dark] .pg{background-color:#241d4a;background-image:repeating-linear-gradient(transparent 0 33px,#3d3570 33px 34px)}
 [data-theme=dark] .chip.on,[data-theme=dark] .chip:hover{color:#17122e}
+/* hero: text left, polaroids right */
+.hero-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:start}
+.hero h1{font-size:clamp(38px,5.4vw,64px)}
+.polas{position:relative;width:100%;max-width:430px;margin-left:auto;aspect-ratio:430/460;margin-top:8px}
+.snap{position:absolute;margin:0;width:62%;padding:9px 9px 44px;background:#fffdf7;border:2px solid var(--ink);border-radius:4px;box-shadow:5px 5px 0 var(--ink);cursor:pointer;outline:none;
+transform:rotate(var(--r,0deg));transition:transform .35s cubic-bezier(.2,.9,.3,1.3),box-shadow .35s;
+animation:drop .9s cubic-bezier(.2,.8,.2,1) var(--dl,0s) backwards,drift 5.5s ease-in-out var(--df,0s) infinite}
+.snap.a{--r:-5deg;--dl:.1s;--df:0s;top:0;left:0;z-index:1}
+.snap.b{--r:4deg;--dl:.35s;--df:-2.7s;top:33%;right:0;z-index:2}
+.snap img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;background:#e9e4d6;animation:develop 2.6s ease-out .7s backwards}
+.snap.a img{object-position:17% 40%}.snap.b img{object-position:56% 35%}
+.snap figcaption{position:absolute;left:0;right:0;bottom:9px;text-align:center;font:600 24px/1 Caveat,cursive;color:#1d1a4d}
+.snap:hover,.snap:focus-visible{z-index:5;transform:translateY(-10px) rotate(0deg) scale(1.07);box-shadow:10px 12px 0 var(--ink)}
+.snap.up{z-index:4}
+@keyframes drop{from{opacity:0;transform:translateY(-60px) rotate(calc(var(--r) * 3))}}
+@keyframes drift{50%{translate:0 -8px}}
+@keyframes develop{from{filter:blur(7px) brightness(1.8) saturate(.15) sepia(.7)}to{filter:none}}
+@media(max-width:820px){.hero-grid{grid-template-columns:1fr}.polas{max-width:340px;margin:18px auto 0}.hero h1{font-size:clamp(38px,11vw,60px)}}
+
+/* small polish */
+.btn.p{color:#1d1a4d}
+.logo{white-space:nowrap}
+@media(max-width:560px){.logo{font-size:16px}}
+.snap.a figcaption{text-align:left;padding-left:14px}

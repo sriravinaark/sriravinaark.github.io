@@ -21,3 +21,5 @@ $("nx").onclick=function(){qi=(qi+1)%Q.length;sh()};$("pv").onclick=function(){q
 var t="light";try{t=localStorage.getItem("th")||"light"}catch(e){}set(t);b.onclick=function(){set(r.dataset.theme==="dark"?"light":"dark")}})();
 var secs=[].slice.call(document.querySelectorAll("section")),as=document.querySelectorAll(".links a");
 addEventListener("scroll",function(){var y=scrollY+120,cur="";secs.forEach(function(s){if(s.offsetTop<=y)cur=s.id});as.forEach(function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+cur)})});
+
+document.querySelectorAll(".snap").forEach(function(p){p.addEventListener("click",function(){document.querySelectorAll(".snap").forEach(function(x){x.classList.remove("up")});p.classList.add("up")})});
