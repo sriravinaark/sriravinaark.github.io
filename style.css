@@ -126,3 +126,12 @@ animation:drop .9s cubic-bezier(.2,.8,.2,1) var(--dl,0s) backwards,drift 5.5s ea
 .logo{white-space:nowrap}
 @media(max-width:560px){.logo{font-size:16px}}
 .snap.a figcaption{text-align:left;padding-left:14px}
+/* skill colours (one per category) */
+.sk span[data-c=tech]{background:var(--sky)}
+.sk span[data-c=data]{background:var(--mint)}
+.sk span[data-c=ai]{background:var(--pink)}
+.sk span[data-c=tools]{background:var(--sun)}
+.sk span[data-c=soft]{background:#ffc59a}
+.sk span[data-c=content]{background:#d9c8ff}
+.sk span[data-c=ctools]{background:#c4f1ec}
+.sk span[data-c=aitools]{background:#e3f5a8}
