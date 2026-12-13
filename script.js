@@ -1,7 +1,7 @@
 /* Live date for the camera stamp (MM.DD.'YY) */
 (function(){var d=new Date(),p=function(n){return String(n).padStart(2,"0")};
 document.getElementById("dt").textContent=p(d.getMonth()+1)+"."+p(d.getDate())+".'"+String(d.getFullYear()).slice(2)})();
-var words=["clear dashboards.","working automations.","actionable insights.","smooth operations."],wi=0,ci=0,del=false,tw=document.getElementById("tw");
+var words=["clear dashboards.","working automations.","actionable insights.","convincing copies."],wi=0,ci=0,del=false,tw=document.getElementById("tw");
 function type(){var w=words[wi];ci+=del?-1:1;tw.textContent=w.slice(0,ci);var t=del?35:75;
 if(!del&&ci===w.length){del=true;t=1500}else if(del&&ci===0){del=false;wi=(wi+1)%words.length;t=350}setTimeout(type,t)}type();
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12});
